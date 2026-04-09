@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WTHR_OR_NOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Weather canvas animations (behind everything) -->
+  <canvas id="weatherCanvas" aria-hidden="true"></canvas>
+
+  <!-- Dot-grid background overlay -->
+  <div class="dot-grid" aria-hidden="true"></div>
+
+  <!-- Ambient glow orb -->
+  <div class="glow-orb" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- ── Header ── -->
+    <header class="app-header">
+      <span class="logo">WTHR_OR_NOT</span>
+
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="SEARCH LOCATION"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <ul id="suggestions" class="suggestions" role="listbox" aria-label="Location suggestions"></ul>
+      </div>
+
+      <button id="unitToggle" class="unit-toggle" aria-label="Toggle temperature unit">°C</button>
+    </header>
+
+    <!-- ── Main weather card ── -->
+    <section class="weather-stage" id="weatherStage">
+
+      <!-- Default / idle state -->
+      <div class="idle-state" id="idleState">
+        <div class="idle-temp">_ _°</div>
+        <div class="idle-label">ENTER A LOCATION</div>
+      </div>
+
+      <!-- Loaded weather -->
+      <div class="weather-card hidden" id="weatherCard">
+
+        <div class="card-top">
+          <div class="location-block">
+            <div class="city-row">
+              <h1 class="city-name" id="cityName">—</h1>
+              <span class="local-time" id="localTime">--:--</span>
+            </div>
+            <p class="country-name" id="countryName">—</p>
+          </div>
+        </div>
+
+        <div class="card-mid">
+          <div class="icon-wrap" id="weatherIcon" aria-hidden="true"></div>
+          <div class="temp-block">
+            <div class="main-temp" id="mainTemp">--°</div>
+            <div class="condition-text" id="conditionText">—</div>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-tile">
+            <span class="tile-label">FEELS LIKE</span>
+            <span class="tile-value" id="feelsLike">--°</span>
+          </div>
+          <div class="detail-tile">
+            <span class="tile-label">HUMIDITY</span>
+            <span class="tile-value" id="humidity">--%</span>
+          </div>
+          <div class="detail-tile">
+            <span class="tile-label">WIND</span>
+            <span class="tile-value" id="wind">-- km/h</span>
+          </div>
+          <div class="detail-tile">
+            <span class="tile-label">PRECIP</span>
+            <span class="tile-value" id="precip">-- mm</span>
+          </div>
+          <div class="detail-tile">
+            <span class="tile-label">CLOUD COVER</span>
+            <span class="tile-value" id="cloud">--%</span>
+          </div>
+          <div class="detail-tile">
+            <span class="tile-label">WIND DIR</span>
+            <span class="tile-value" id="windDir">--</span>
+          </div>
+        </div>
+
+        <!-- 7-day forecast -->
+        <div class="forecast-row" id="forecastRow"></div>
+
+      </div>
+
+      <!-- Error -->
+      <div class="error-state hidden" id="errorState">
+        <div class="error-code">404</div>
+        <div class="error-msg" id="errorMsg">LOCATION NOT FOUND</div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
