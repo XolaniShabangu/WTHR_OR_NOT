@@ -1,5 +1,7 @@
 # WTHR_OR_NOT
 
+![WTHR_OR_NOT](WTHR_OR_NOT.png)
+
 A minimal, pixel-art weather app built as a personal project to strengthen my HTML, CSS, and JavaScript skills.
 
 ## Features
